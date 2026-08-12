@@ -13,7 +13,10 @@ import {
   CircleGauge,
   ClipboardCheck,
   Cpu,
+  Droplets,
   Factory,
+  Filter,
+  FlaskConical,
   Gauge,
   Globe2,
   Mail,
@@ -24,10 +27,13 @@ import {
   Network,
   Phone,
   Quote,
+  Scale,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
+  TestTube,
   Waves,
+  Wind,
   X,
   Zap,
 } from "lucide-react";
@@ -116,6 +122,17 @@ const manifesto = [
   { number: "03", title: "Build for decades", text: "A metering package should outlive the project team that commissioned it. We fabricate, document and support for the full lifecycle of the asset." },
 ];
 
+const lactSteps = [
+  { icon: Droplets, title: "Inlet", tag: "RECEIPT", text: "Crude or refined hydrocarbon enters the LACT skid from the lease, pipeline or terminal header." },
+  { icon: Filter, title: "Strainer", tag: "CONDITIONING", text: "Filtration removes solid particles, protecting downstream equipment and safeguarding measurement accuracy." },
+  { icon: Wind, title: "Air eliminator", tag: "CONDITIONING", text: "Entrained air and gas are stripped from the stream so only true liquid volume reaches the meter." },
+  { icon: FlaskConical, title: "BS&W analyzer", tag: "QUALITY", text: "Basic sediment and water content is monitored continuously — flow auto-diverts if limits are exceeded." },
+  { icon: Gauge, title: "Flow meter", tag: "MEASUREMENT", text: "Coriolis, positive-displacement or turbine meters measure the fiscal quantity to API MPMS accuracy." },
+  { icon: Scale, title: "Prover", tag: "VERIFICATION", text: "The prover validates meter accuracy in line, on demand — calibration evidence for every transfer." },
+  { icon: TestTube, title: "Auto sampler", tag: "QUALITY", text: "A representative sample is collected automatically for laboratory quality verification." },
+  { icon: Cpu, title: "Control system", tag: "DATA", text: "The PLC sequences the valves while the flow computer performs API calculations and transfers records to SCADA." },
+];
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const lenisRef = useRef(null);
@@ -135,6 +152,11 @@ function App() {
     const raf = (time) => { lenis.raf(time); frame = requestAnimationFrame(raf); };
     frame = requestAnimationFrame(raf);
     return () => { cancelAnimationFrame(frame); lenis.destroy(); };
+  }, []);
+
+  useEffect(() => {
+    const cycle = setInterval(() => setActiveStep((step) => (step + 1) % lactSteps.length), 2800);
+    return () => clearInterval(cycle);
   }, []);
 
   const handleAnchorClick = (event) => {
@@ -157,6 +179,7 @@ function App() {
   const [modalOpen, setModalOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState("All");
   const [activeModule, setActiveModule] = useState("plc");
+  const [activeStep, setActiveStep] = useState(0);
   const [flowRate, setFlowRate] = useState(1250);
   const [temperature, setTemperature] = useState(38.5);
   const [pressure, setPressure] = useState(45.2);
@@ -277,6 +300,32 @@ function App() {
         </section>
 
         <section id="solutions" className="section solutions-section section--soft" data-testid="solutions-section"><div className="page-width"><Reveal><SectionIntro align="center" eyebrow="Solutions portfolio" title="Complete measurement, engineered end-to-end." text="From specification and fabrication to commissioning and lifecycle support — built on international standards." /></Reveal><div className="service-grid">{services.map((service, index) => { const Icon = service.icon; return <motion.article initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} whileHover={{ y: -6, transition: { duration: 0.2 } }} transition={{ duration: 0.55, delay: index * 0.06, ease: easeOut }} className="service-card" data-testid={`service-card-${index + 1}`} key={service.title}><div className="service-top"><span className="service-number">{service.number}</span><span className="service-icon"><Icon size={21} /></span></div><h3>{service.title}</h3><p>{service.text}</p><div className="service-bottom"><span>{service.tag}</span><button data-testid={`service-consultation-${index + 1}`} onClick={openConsultation} aria-label={`Request consultation for ${service.title}`}><ArrowRight size={16} /></button></div></motion.article>; })}</div></div></section>
+
+        <section id="how-lact-works" className="section lact-flow-section section--soft" data-testid="lact-flow-section">
+          <div className="page-width">
+            <Reveal><SectionIntro align="center" eyebrow="How a LACT system works" title="Eight steps from inlet to invoice." text="Every custody transfer follows the same audited sequence — condition the fluid, measure it, prove it, sample it, record it. The cycle below runs continuously on every skid we ship." /></Reveal>
+            <Reveal delay={0.1}>
+              <div className="lact-flow">
+                <div className="lact-pipe"><span className="lact-pulse" style={{ left: `${((activeStep + 0.5) / lactSteps.length) * 100}%` }} /></div>
+                <div className="lact-stations">
+                  {lactSteps.map((step, index) => { const Icon = step.icon; return (
+                    <button key={step.title} data-testid={`lact-flow-step-${index + 1}`} className={activeStep === index ? "lact-station lact-station--active" : "lact-station"} onClick={() => setActiveStep(index)} aria-label={`Step ${index + 1}: ${step.title}`}>
+                      <span className="lact-node"><Icon size={19} /><i className="lact-ring" /></span>
+                      <span className="lact-station-label"><b>0{index + 1}</b>{step.title}</span>
+                    </button>
+                  ); })}
+                </div>
+                <AnimatePresence mode="wait">
+                  <motion.div key={activeStep} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35 }} className="lact-detail" data-testid="lact-flow-detail">
+                    <span className="mono-label">STEP 0{activeStep + 1} / 0{lactSteps.length} · {lactSteps[activeStep].tag}</span>
+                    <h3>{lactSteps[activeStep].title}</h3>
+                    <p>{lactSteps[activeStep].text}</p>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </Reveal>
+          </div>
+        </section>
 
         <section id="technology" className="section technology-section page-width" data-testid="technology-section"><Reveal className="tech-heading"><SectionIntro eyebrow="Interactive technology walkthrough" title="See the measurement train in action." text="Adjust the operating conditions and explore how flow, temperature, pressure and BS&W affect net standard volume." /><div className="tech-badges"><span><Check size={14} /> API Chapter 11.1 correction</span><span><Check size={14} /> Redundant meter proving</span></div></Reveal><Reveal className="simulator" delay={0.12}><div className="simulator-header"><div><span className="mono-label">LACT / SIMULATION 04</span><h3>Fiscal skid net volume</h3></div><span className="simulator-status"><i /> CALIBRATION READY</span></div><div className="simulator-layout"><div className="control-panel">{[["Gross flow rate", flowRate, setFlowRate, 200, 3000, 50, "BBL / hr"], ["Fluid temperature", temperature, setTemperature, 10, 80, 0.5, "°C"], ["Line pressure", pressure, setPressure, 10, 100, 0.5, "PSI"], ["BS&W content", bsw, setBsw, 0.05, 2, 0.05, "%"]].map(([label, value, setter, min, max, step, unit]) => <label className="range-control" key={label}><span><b>{label}</b><strong>{value} {unit}</strong></span><input data-testid={`lact-${label.toLowerCase().replaceAll(" ", "-").replace("&", "and")}-input`} type="range" min={min} max={max} step={step} value={value} onChange={(event) => setter(Number(event.target.value))} /></label>)}</div><div className="result-panel"><span>Computed net standard volume</span><strong data-testid="lact-result-value">{netVolume}<small> BBL / hr</small></strong><div className="result-chart"><span /><span /><span /><span /><span /><span /><span /><span /><span /></div><p>VCF correction applied · live calculation</p><button data-testid="lact-recalculate-button" className="button button--gold button--small" onClick={() => toast.success("Meter calculation refreshed.")}>Recalculate meter <Activity size={15} /></button></div></div></Reveal></section>
 
