@@ -35,6 +35,10 @@ Recreate the structure/content of the reference site with a premium ocean-inspir
 - 2026-07: Contact form + consultation modal via mailto:info@vestalaoceanus.com; WhatsApp links (wa.me/917994090018) incl. floating button.
 - 2026-07: E2E test agent validation — 100% pass (/app/test_reports/iteration_1.json).
 - 2026-07: Made build fully self-contained for cPanel — bundled all 6 images locally in /public/images, bundled fonts locally in /public/fonts, removed Google Fonts/Unsplash runtime CDN dependencies, branded page title/meta.
+- 2026-07: Award-layer motion redesign — lenis momentum scrolling (delegated anchor handling), kinetic hero with masked line-by-line reveal, scroll parallax + fade on hero image, 3D mouse-tilt telemetry card, slow editorial marquee strip, numbered manifesto chapters section (01/02/03 ghost numerals), clipped-frame + spotlight photography treatment (about/capability), framer-motion scroll-reveals and staggered micro-interactions across all sections.
+
+## Pending user input
+- User asked to "add the image provided" as an extra image (visual edit on the About section), but no image file has arrived in the environment (checked twice). Awaiting re-upload; drop into /app/frontend/public/images and reference it.
 
 ## Prioritized backlog
 - P0: Upload `/app/frontend/build` contents to cPanel `public_html` (user action; instructions provided in handoff).
