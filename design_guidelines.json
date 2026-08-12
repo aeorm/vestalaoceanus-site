@@ -1,0 +1,57 @@
+{
+  "app_name": "Vestala Oceanus",
+  "app_type": "hybrid_fullstack",
+  "context": "Marketing & Corporate Website for Maritime & Offshore Engineering, LACT Measurement, Control Systems, and Shipyard Capabilities",
+  "archetype": "Luxury & Performance Pro Hybrid (Deep Navy, Crisp White, Restrained Gold & Teal)",
+  "typography": {
+    "heading_font": "Plus Jakarta Sans, sans-serif",
+    "body_font": "Inter, sans-serif",
+    "mono_font": "JetBrains Mono, monospace"
+  },
+  "colors": {
+    "primary": "#0A192F",
+    "secondary": "#1E3A8A",
+    "accent_gold": "#D4AF37",
+    "accent_teal": "#06B6D4",
+    "background": "#050B14",
+    "surface": "#0F1F38",
+    "border": "#1E293B",
+    "text_main": "#F8FAFC",
+    "text_muted": "#94A3B8"
+  },
+  "image_urls": [
+    {
+      "category": "hero_offshore",
+      "url": "https://images.unsplash.com/photo-1749073668528-38ab64575f5d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwyfHxvY2VhbiUyMGVuZ2luZWVyaW5nJTIwb2Zmc2hvcmUlMjBwbGF0Zm9ybXxlbnwwfHx8fDE3ODY1MzYxOTN8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Offshore platform and supply vessel in deep ocean"
+    },
+    {
+      "category": "control_room",
+      "url": "https://images.unsplash.com/photo-1600221574280-9bcd5d108100?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHw0fHxvY2VhbiUyMGVuZ2luZWVyaW5nJTIwb2Zmc2hvcmUlMjBwbGF0Zm9ybXxlbnwwfHx8fDE3ODY1MzYxOTN8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Marine control and automation facility at night"
+    },
+    {
+      "category": "shipyard_manufacturing",
+      "url": "https://images.unsplash.com/photo-1545289882-7162498bd96c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHwzfHxzaGlwJTIwbWFudWZhY3R1cmluZyUyMHNoaXB5YXJkJTIwaW5kdXN0cmlhbHxlbnwwfHx8fDE3ODY1MzYxOTN8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Shipyard docks and vessels under construction"
+    }
+  ],
+  "features": [
+    "Responsive One-Page Corporate Site",
+    "Hero with Consultation CTA & Live Maritime Status Ticker",
+    "Company & About Section with Heritage & Global Reach",
+    "Solutions Portfolio (Offshore, LACT, Automation, Subsea)",
+    "Why Vestala Oceanus Proof Points & Safety Metrics",
+    "Industries Served (Oil & Gas, Offshore Wind, Marine Research)",
+    "Manufacturing Capability Timeline & QA Standards",
+    "Interactive LACT (Lease Automatic Custody Transfer) Measurement Calculator & Walkthrough",
+    "Control & Automation Modules Architecture Viewer",
+    "Projects Gallery with Filtering & Detail Modal",
+    "Technical Standards & Global Certifications",
+    "Client Testimonials & Case Studies",
+    "Enquiry Form with Validation & Sonner Toast",
+    "WhatsApp Direct Contact Link",
+    "cPanel-Ready Static Build & Deployment Config"
+  ],
+  "instructions_to_main_agent": "Implement a stunning, high-performance responsive one-page website for Vestala Oceanus with advanced ocean-inspired deep navy aesthetic, gold accents, interactive LACT measurement simulation, project gallery with filters, control & automation interactive tabs, consultation modal, and cPanel-ready static export capability."
+}

@@ -1,0 +1,49 @@
+# PRD — Vestala Oceanus Corporate Website (vestalaoceanus.com)
+
+## Original problem statement
+"https://flowforge-precision-group.lovable.app — create a website for vestalaoceanus.com which can be hosted in cpanel"
+
+Recreate the structure/content of the reference site with a premium ocean-inspired presentation (deep navy, warm ivory, restrained gold) and deliver the simplest cPanel-compatible output: a static build.
+
+## Product requirements (static)
+- Present company services: custody transfer, LACT systems, flow metering, meter proving, automatic sampling, industrial automation, maintenance/AMC.
+- Interactive LACT measurement & VCF (volume correction factor) simulator.
+- Project gallery with category filters.
+- WhatsApp contact integration + enquiry form (mailto) + consultation booking modal.
+- Fully static output uploadable to cPanel `public_html`.
+
+## User personas
+- Energy-sector operations/engineering leads evaluating custody transfer vendors.
+- Procurement teams checking standards compliance (API MPMS, ISO 9001).
+- Prospects who want fast contact via WhatsApp/phone/email.
+
+## Architecture
+- Frontend-only static React app (react-scripts via craco). No backend, no database — deliberate, to match the cPanel shared-hosting requirement.
+- Key files:
+  - `/app/frontend/src/App.js` — entire single-page site (hero, about, services, LACT simulator, automation tabs, capability, projects, standards, testimonials, contact, footer, consultation modal).
+  - `/app/frontend/src/App.css` — full custom theme (navy/gold, Manrope + DM Mono, Georgia serif display).
+  - `/app/frontend/public/images/*.jpg` — locally bundled imagery (self-contained, no external CDN dependency).
+  - `/app/frontend/public/fonts/` — locally bundled DM Mono + Manrope woff2 + fonts.css.
+  - `/app/frontend/public/index.html` — branded title/meta.
+  - `/app/frontend/build/` — production static output for cPanel upload (generated via `yarn build`).
+- Backend (`/app/backend`) is unused. Do NOT wire it up unless the user explicitly asks for server-side features.
+
+## Implemented (with dates)
+- 2026-07: Full single-page site built from design guidelines (deep navy #06131f, gold #d8af5a, ivory #f2efe8).
+- 2026-07: Interactive LACT net-volume simulator with VCF correction (flow, temperature, pressure, BS&W sliders).
+- 2026-07: Automation module tabs (PLC / Flow computer / SCADA / HMI), project gallery with 6 filters, standards strip, testimonials.
+- 2026-07: Contact form + consultation modal via mailto:info@vestalaoceanus.com; WhatsApp links (wa.me/917994090018) incl. floating button.
+- 2026-07: E2E test agent validation — 100% pass (/app/test_reports/iteration_1.json).
+- 2026-07: Made build fully self-contained for cPanel — bundled all 6 images locally in /public/images, bundled fonts locally in /public/fonts, removed Google Fonts/Unsplash runtime CDN dependencies, branded page title/meta.
+
+## Prioritized backlog
+- P0: Upload `/app/frontend/build` contents to cPanel `public_html` (user action; instructions provided in handoff).
+- P1: Replace placeholder copy, testimonials, phone/email/address and images with real company content when provided.
+- P1: Add real logo/favicon assets when provided.
+- P2: Optional server-side form handling (PHP mail script or backend) if mailto is not acceptable.
+- P2: SEO extras (OG/Twitter meta tags, sitemap.xml, robots.txt) when domain goes live.
+
+## Next tasks
+1. User uploads build folder to cPanel and confirms the live site.
+2. Swap in real content/assets on user request.
+3. Re-run `yarn build` after any content change to regenerate the cPanel bundle.
