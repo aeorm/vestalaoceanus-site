@@ -38,7 +38,8 @@ Recreate the structure/content of the reference site with a premium ocean-inspir
 - 2026-07: Award-layer motion redesign — lenis momentum scrolling (delegated anchor handling), kinetic hero with masked line-by-line reveal, scroll parallax + fade on hero image, 3D mouse-tilt telemetry card, slow editorial marquee strip, numbered manifesto chapters section (01/02/03 ghost numerals), clipped-frame + spotlight photography treatment (about/capability), framer-motion scroll-reveals and staggered micro-interactions across all sections.
 
 ## Pending user input
-- User asked to "add the image provided" as an extra image (visual edit on the About section), but no image file has arrived in the environment (checked twice). Awaiting re-upload; drop into /app/frontend/public/images and reference it.
+- RESOLVED 2026-07: User supplied official white logo (logo white.webp). Now used in header + footer (/images/logo-white.webp), replacing text brand lockup. Also fixed a duplicated HTML fragment at the end of public/index.html.
+- Remaining placeholder content: project photos, testimonials, phone/email/address still sample data.
 
 ## Prioritized backlog
 - P0: Upload `/app/frontend/build` contents to cPanel `public_html` (user action; instructions provided in handoff).
