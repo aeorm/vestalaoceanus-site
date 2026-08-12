@@ -39,7 +39,8 @@ Recreate the structure/content of the reference site with a premium ocean-inspir
 
 ## Pending user input
 - RESOLVED 2026-07: User supplied official white logo (logo white.webp). Now used in header + footer (/images/logo-white.webp), replacing text brand lockup. Also fixed a duplicated HTML fragment at the end of public/index.html.
-- Remaining placeholder content: project photos, testimonials, phone/email/address still sample data.
+- Remaining placeholder content: project titles/descriptions, testimonials, phone/email/address still sample data. Gallery photos for "PLC Control Cabinet" (automation) and "Downstream Petrochemical Complex" remain stock — send real ones to replace.
+- 2026-07: Swapped in 5 real project photos supplied by user — gallery cards 1-4 (skid-outdoor, metering-tubes, skid-instrumentation, shop-pumps) + capability section (fabrication-hall). All bundled locally and in the cPanel build.
 
 ## Prioritized backlog
 - P0: Upload `/app/frontend/build` contents to cPanel `public_html` (user action; instructions provided in handoff).
