@@ -85,3 +85,13 @@ html.lenis, html.lenis body { height:auto; }
 .lact-detail p { color:var(--muted); font-size:12px; line-height:1.75; }
 @media (max-width: 900px) { .lact-pipe { display:none; } .lact-stations { column-gap:14px; grid-template-columns:repeat(4,1fr); row-gap:26px; } .lact-node { height:46px; width:46px; } }
 @media (max-width: 700px) { .lact-stations { grid-template-columns:repeat(2,1fr); } .lact-station-label { font-size:10px; } .lact-detail { margin-top:36px; padding:22px; } .lact-detail h3 { font-size:23px; } }
+
+/* LACT diagram plate: framed engineering drawing with synced travelling pulse */
+.lact-diagram { margin:54px 0 0; }
+.lact-diagram-frame { background:#f4f1ea; border:1px solid rgba(216,175,90,.4); clip-path:polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%); padding:24px 28px; position:relative; }
+.lact-diagram-frame img { display:block; height:auto; width:100%; }
+.lact-diagram-pulse { background:var(--gold); border-radius:50%; box-shadow:0 0 22px 7px rgba(216,175,90,.65); height:18px; position:absolute; top:57%; transform:translate(-50%,-50%); transition:left 1s ease; width:18px; }
+.lact-diagram-pulse:after { animation:node-ping 2.8s ease-out infinite; border:1px solid rgba(190,130,30,.75); border-radius:50%; content:""; inset:-9px; position:absolute; }
+.lact-diagram figcaption { align-items:center; display:flex; gap:18px; justify-content:space-between; margin-top:15px; }
+.lact-diagram-note { color:var(--muted); font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase; }
+@media (max-width: 700px) { .lact-diagram-frame { padding:14px 12px; } .lact-diagram figcaption { align-items:flex-start; flex-direction:column; gap:6px; } .lact-diagram-pulse { height:13px; width:13px; } }

@@ -133,6 +133,8 @@ const lactSteps = [
   { icon: Cpu, title: "Control system", tag: "DATA", text: "The PLC sequences the valves while the flow computer performs API calculations and transfers records to SCADA." },
 ];
 
+const lactDiagramStops = [5, 13.5, 26, 37.5, 48.5, 63, 77, 92];
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const lenisRef = useRef(null);
@@ -304,7 +306,16 @@ function App() {
         <section id="how-lact-works" className="section lact-flow-section section--soft" data-testid="lact-flow-section">
           <div className="page-width">
             <Reveal><SectionIntro align="center" eyebrow="How a LACT system works" title="Eight steps from inlet to invoice." text="Every custody transfer follows the same audited sequence — condition the fluid, measure it, prove it, sample it, record it. The cycle below runs continuously on every skid we ship." /></Reveal>
-            <Reveal delay={0.1}>
+            <Reveal delay={0.06}>
+              <figure className="lact-diagram" data-testid="lact-diagram">
+                <div className="lact-diagram-frame">
+                  <img src="/images/lact-diagram.webp" alt="LACT skid process flow — strainer, air eliminator, BS&W analyzer, metering system, prover, automatic sampler and back pressure valve" />
+                  <span className="lact-diagram-pulse" data-testid="lact-diagram-pulse" style={{ left: `${lactDiagramStops[activeStep]}%` }} />
+                </div>
+                <figcaption><span className="mono-label">FIG. 01 / PROCESS FLOW</span><span className="lact-diagram-note">From well pad to pipeline terminal — every component on one skid</span></figcaption>
+              </figure>
+            </Reveal>
+            <Reveal delay={0.14}>
               <div className="lact-flow">
                 <div className="lact-pipe"><span className="lact-pulse" style={{ left: `${((activeStep + 0.5) / lactSteps.length) * 100}%` }} /></div>
                 <div className="lact-stations">
