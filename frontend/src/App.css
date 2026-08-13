@@ -88,7 +88,7 @@ html.lenis, html.lenis body { height:auto; }
 
 /* LACT diagram plate: framed engineering drawing with synced travelling pulse */
 .lact-diagram { margin:54px 0 0; }
-.lact-diagram-frame { background:#f4f1ea; border:1px solid rgba(216,175,90,.4); clip-path:polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%); padding:24px 28px; position:relative; }
+.lact-diagram-frame { background:#f4f1ea; border:1px solid rgba(216,175,90,.4); clip-path:polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%); overflow:hidden; position:relative; }
 .lact-diagram-frame img { display:block; height:auto; width:100%; }
 .lact-diagram-pulse { background:var(--gold); border-radius:50%; box-shadow:0 0 22px 7px rgba(216,175,90,.65); height:18px; position:absolute; top:57%; transform:translate(-50%,-50%); transition:left 1s ease; width:18px; }
 .lact-diagram-pulse:after { animation:node-ping 2.8s ease-out infinite; border:1px solid rgba(190,130,30,.75); border-radius:50%; content:""; inset:-9px; position:absolute; }
