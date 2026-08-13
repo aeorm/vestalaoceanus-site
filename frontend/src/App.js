@@ -40,7 +40,7 @@ import {
 import { Toaster, toast } from "sonner";
 
 const images = {
-  hero: "/images/hero.jpg",
+  hero: "/images/skid-outdoor.jpg",
   controlRoom: "/images/control-room.jpg",
   fabrication: "/images/fabrication.jpg",
   lact: "/images/lact.jpg",

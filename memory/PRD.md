@@ -42,7 +42,8 @@ Recreate the structure/content of the reference site with a premium ocean-inspir
 - Remaining placeholder content: project titles/descriptions, testimonials, phone/email/address still sample data. Gallery photos for "PLC Control Cabinet" (automation) and "Downstream Petrochemical Complex" remain stock — send real ones to replace.
 - 2026-07: Swapped in 5 real project photos supplied by user — gallery cards 1-4 (skid-outdoor, metering-tubes, skid-instrumentation, shop-pumps) + capability section (fabrication-hall). All bundled locally and in the cPanel build.
 - 2026-07: Added "How a LACT system works" section (#how-lact-works, between Solutions and Technology) built from the user's company PDF — 8-step operating sequence (Inlet → Strainer → Air eliminator → BS&W analyzer → Flow meter → Prover → Auto sampler → Control system) rendered as an animated pipe with travelling gold pulse, auto-cycling stations (2.8s loop), clickable steps, and a synced detail card.
-- 2026-07: Embedded the user's LACT process-flow diagram (lact-diagram.webp) in the same section as an ivory "FIG. 01" engineering plate; a gold pulse rides along the actual diagram, position-synced to the active step (stops at 5/13.5/26/37.5/48.5/63/77/92%).
+- 2026-07: Embedded the user's LACT process-flow diagram (lact-diagram.webp) in the same section as a full-width "FIG. 01" banner plate; a gold pulse rides along the actual diagram, position-synced to the active step (stops at 5/13.5/26/37.5/48.5/63/77/92%).
+- 2026-07: Hero backdrop swapped to the user's real blue-sky skid photo (skid-outdoor.jpg). Note: same photo also appears in gallery card 1.
 
 ## Prioritized backlog
 - P0: Upload `/app/frontend/build` contents to cPanel `public_html` (user action; instructions provided in handoff).
