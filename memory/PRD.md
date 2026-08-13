@@ -46,6 +46,7 @@ Recreate the structure/content of the reference site with a premium ocean-inspir
 - 2026-07: Hero backdrop swapped to the user's real blue-sky skid photo (skid-outdoor.jpg). Note: same photo also appears in gallery card 1.
 - 2026-07: Favicon set from the user's square logo mark — recolored to gold-on-navy for legibility (source was navy-on-transparent); generated favicon.ico (16/32/48), favicon-32.png, apple-touch-icon.png, logo-192/512.png in /public and linked in index.html.
 - 2026-07: Heading font changed from Georgia serif to Plus Jakarta Sans (user request) — bundled locally (weights 400-800 in /public/fonts), all 17 heading refs switched, serif-origin weights bumped 400→600 for presence, letter-spacing tightened. Body stays Manrope, mono stays DM Mono.
+- 2026-07: Footer redesigned into a clean 4-column grid — brand + tagline + WhatsApp button, Explore nav, Solutions list, Contact details with "Start your project" CTA; slim bottom bar retained.
 
 ## Prioritized backlog
 - P0: Upload `/app/frontend/build` contents to cPanel `public_html` (user action; instructions provided in handoff).
