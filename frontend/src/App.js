@@ -376,7 +376,7 @@ function App() {
             <a data-testid="footer-contact-link" className="footer-cta" href="#contact">Start your project <ArrowRight size={14} /></a>
           </div>
         </div>
-        <div className="page-width footer-bottom"><span>© 2025 Vestala Oceanus Flow Management System Pvt. Ltd.</span><span>Engineered in India · Delivered worldwide</span></div>
+        <div className="page-width footer-bottom"><span>© 2026 Vestala Oceanus Flow Management System Pvt. Ltd.</span><span>Engineered in India · Delivered worldwide</span></div>
       </footer>
       <a data-testid="floating-whatsapp-link" className="floating-whatsapp" href="https://wa.me/917994090018" target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><MessageCircle size={21} /></a>
 
