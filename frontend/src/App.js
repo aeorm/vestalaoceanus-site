@@ -371,9 +371,8 @@ function App() {
           <div className="footer-col">
             <span className="mono-label">CONTACT</span>
             <a data-testid="footer-email-link" href="mailto:info@vestalaoceanus.com">info@vestalaoceanus.com</a>
-            <a data-testid="footer-phone-link" href="tel:+13464791702">+1 346 479 1702</a>
-            <a data-testid="footer-corporate-link" href="https://maps.google.com/?q=4502+Falls+Street,Houston,Texas">Corporate: 4502 Falls Street, Houston, Texas · +1 346-479-1702</a>
-            <a data-testid="footer-address-link" href="https://maps.google.com/?q=Tatabad,Coimbatore,Tamil+Nadu,India">Facility in Asia: Tatabad, Coimbatore, Tamil Nadu, India - 641012 · +91 79940 90018</a>
+            <a data-testid="footer-corporate-link" href="https://maps.google.com/?q=4502+Falls+Street,Houston,Texas"><b>Corporate office</b>4502 Falls Street, Houston, Texas<br />Ph: +1 346-479-1702</a>
+            <a data-testid="footer-address-link" href="https://maps.google.com/?q=Tatabad,Coimbatore,Tamil+Nadu,India"><b>Facility in Asia</b>Tatabad, Coimbatore, Tamil Nadu, India - 641012<br />Ph: +91 79940 90018</a>
             <a data-testid="footer-contact-link" className="footer-cta" href="#contact">Start your project <ArrowRight size={14} /></a>
           </div>
         </div>

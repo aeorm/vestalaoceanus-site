@@ -104,3 +104,6 @@ html.lenis, html.lenis body { height:auto; }
 .lact-diagram figcaption { align-items:center; display:flex; gap:18px; justify-content:space-between; margin-top:15px; }
 .lact-diagram-note { color:var(--muted); font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase; }
 @media (max-width: 700px) { .lact-diagram-frame { padding:14px 12px; } .lact-diagram figcaption { align-items:flex-start; flex-direction:column; gap:6px; } .lact-diagram-pulse { height:13px; width:13px; } }
+
+/* footer address labels */
+.footer-col > a b { color:#758f9b; display:block; font-family:'DM Mono',monospace; font-size:8px; font-weight:400; letter-spacing:.12em; margin-bottom:3px; text-transform:uppercase; }
