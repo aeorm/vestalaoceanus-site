@@ -283,7 +283,7 @@ function App() {
 
         <section id="about" className="section about-section page-width" data-testid="about-section">
           <Reveal className="about-image-wrap clipped-frame spotlight"><img src={images.controlRoom} alt="Engineers reviewing a measurement system" /><span className="image-stamp">SINCE<br /><strong>2007</strong></span><div className="image-caption"><span>FIELD NOTE 001</span><strong>Precision is a practice.</strong></div></Reveal>
-          <Reveal className="about-copy" delay={0.1}><SectionIntro eyebrow="About Vestala Oceanus" title="A specialist partner for fiscal-grade flow measurement." text="Vestala Oceanus Flow Management System Pvt. Ltd. designs, fabricates and commissions custody transfer, metering and industrial automation packages for the global energy sector." /><div className="about-principles"><div><ShieldCheck size={21} /><strong>Our mission</strong><p>Deliver the most accurate, reliable and audit-ready measurement systems in the industry.</p></div><div><Globe2 size={21} /><strong>Our vision</strong><p>To be the engineering partner of choice for hydrocarbon custody transfer worldwide.</p></div></div><a data-testid="about-contact-link" className="text-link" href="#contact">Meet your engineering partner <ArrowRight size={16} /></a></Reveal>
+          <Reveal className="about-copy" delay={0.1}><SectionIntro eyebrow="About Vestala Oceanus" title="A specialist partner for fiscal-grade flow measurement." text="Vestala Oceanus Flow Management System Pvt. Ltd. builds Lease Automated Custody Transfer (LACT) and prover systems on American technology, manufactured in Asia — designed, fabricated and commissioned under one roof for the global oil & gas industry." /><div className="about-principles"><div><ShieldCheck size={21} /><strong>Our mission</strong><p>Deliver the most accurate, reliable and audit-ready measurement systems in the industry.</p></div><div><Globe2 size={21} /><strong>Our vision</strong><p>To be the engineering partner of choice for hydrocarbon custody transfer worldwide.</p></div></div><a data-testid="about-contact-link" className="text-link" href="#contact">Meet your engineering partner <ArrowRight size={16} /></a></Reveal>
         </section>
 
         <section className="section manifesto-section page-width" data-testid="manifesto-section">
@@ -357,7 +357,7 @@ function App() {
         <div className="page-width footer-grid">
           <div className="footer-brand">
             <a className="brand" data-testid="footer-logo" href="#top"><img className="brand-logo brand-logo--footer" src="/images/logo-white.webp" alt="Vestala Oceanus Flow Management Systems" /></a>
-            <p>Precision engineering for custody transfer excellence — designed, fabricated and commissioned under one roof.</p>
+            <p>American technology. Manufactured in Asia. Precision measurement in every drop of liquid and hydrocarbons.</p>
             <a data-testid="footer-whatsapp-link" className="footer-whatsapp" href="https://wa.me/917994090018" target="_blank" rel="noreferrer"><MessageCircle size={15} /> Chat on WhatsApp</a>
           </div>
           <div className="footer-col">
