@@ -481,6 +481,50 @@ const constructionSteps = [
   ["Test & backfill", "Hydro test, then backfill and reinstate."],
 ];
 
+const profileChecks = [
+  "Pipe class covers maximum operating and surge pressure",
+  "HGL stays above the pipe along the route, including under transient conditions",
+  "Air valve at every high point, scour valve at every low point",
+  "Thrust blocks at bends and tees, anchor blocks where movement must be held",
+  "Protection at roads, streams and canals shown on the drawing",
+  "Diameter, material, class, lengths and fittings tabulated on the sheet",
+];
+
+const drawingComponents = [
+  ["Air valve", "Pipeline high points"],
+  ["Scour valve", "Pipeline low points"],
+  ["Butterfly valve", "Isolation"],
+  ["Non-return valve", "Pump discharge"],
+  ["Thrust block", "Bends, tees, direction changes"],
+  ["Anchor block", "Restrains movement"],
+  ["Expansion joint", "Where designed"],
+  ["Pressure relief valve", "Surge protection"],
+];
+
+const profileSheet = [
+  { label: "Axes", points: ["X axis: chainage (m)", "Y axis: elevation (m)"] },
+  { label: "Profiles", points: ["Ground and pipe profile", "HGL and energy grade line"] },
+  { label: "Schedules", points: ["Pipe schedule and fittings"] },
+  { label: "Features", points: ["Chambers, blocks, crossings"] },
+];
+
+const trenchingSteps = [
+  "Excavate to profile level with a clean, firm bed",
+  "Handle and lower pipes with approved slings and equipment",
+  "Check line and invert level at every pipe",
+  "Weld, flange, push-on or fuse joints to the pipe specification",
+  "Cast thrust and anchor blocks at bends, tees and slopes",
+  "Use sleeves or encasement at road, stream and canal crossings",
+];
+
+const intakeWorks = [
+  "Intake structure and suction pipeline at dam or reservoir level",
+  "Pump house foundation, pump and motor erection and alignment",
+  "Non-return valve and butterfly valves on the delivery side",
+  "Pre-fabricated pipe spools, tested before dispatch",
+  "Rising main connected to the first chainage of the profile",
+];
+
 const handoverStages = [
   { title: "Hydrostatic test", text: "Section-wise pressure test at the specification multiple of working pressure." },
   { title: "Flushing", text: "Line flushed clean; air valves checked to vent properly while filling." },
@@ -573,12 +617,49 @@ function DivisionB({ onConsult }) {
         </div>
       </section>
 
+      <section className="section page-width" data-testid="division-b-checks">
+        <Reveal><SectionIntro eyebrow="Quality gate" title="Profile checks before issue." text="No profile leaves the drawing office until every check below passes." /></Reveal>
+        <div className="check-grid">
+          {profileChecks.map((check, index) => <Reveal key={check} delay={index * 0.05}><div className="check-card glass-card" data-testid={`profile-check-${index + 1}`}><CheckCircle2 size={17} /><p>{check}</p></div></Reveal>)}
+        </div>
+      </section>
+
+      <section className="section page-width" data-testid="division-b-drawing">
+        <Reveal><SectionIntro eyebrow="Drawing components" title="What appears on the profile sheet." text="Standard symbols, schedules and features — so every site team reads one language." /></Reveal>
+        <div className="component-grid">
+          {drawingComponents.map(([name, role], index) => <Reveal key={name} delay={index * 0.04}><div className="component-card" data-testid={`component-card-${index + 1}`}><strong>{name}</strong><span>{role}</span></div></Reveal>)}
+        </div>
+        <Reveal delay={0.1}>
+          <div className="profile-sheet glass-card" data-testid="profile-sheet">
+            <div className="profile-sheet-head"><span className="mono-label">DELIVERABLE</span><h3>AutoCAD profile sheet</h3></div>
+            <div className="profile-step-groups">
+              {profileSheet.map((group) => <div className="profile-group" key={group.label}><span>{group.label}</span><ul>{group.points.map((point) => <li key={point}><Check size={13} />{point}</li>)}</ul></div>)}
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
       <section className="section capability-section page-width" data-testid="division-b-construction">
         <Reveal className="capability-copy">
           <SectionIntro eyebrow="Construction methodology" title="Six steps, in sequence." text="Every reach follows the same controlled sequence — from setting out to hydro test and reinstatement." />
           <div className="capability-list">{constructionSteps.map(([step, detail], index) => <div className="capability-step" key={step}><span>0{index + 1}</span><strong>{step}</strong><p>{detail}</p></div>)}</div>
         </Reveal>
         <Reveal className="capability-image clipped-frame spotlight" delay={0.12}><img src="/images/fabrication-hall.jpg" alt="Intake and pump house works at the Vestala Oceanus fabrication facility" /><div className="capability-overlay"><Factory size={20} /><span>Intake & pump house works<br /><strong>Pre-fabricated, tested spools</strong></span></div></Reveal>
+      </section>
+
+      <section className="section page-width" data-testid="division-b-trenching">
+        <Reveal><SectionIntro eyebrow="In the trench" title="Trenching, laying & jointing." text="Field practice that keeps the line true to the issued profile." /></Reveal>
+        <div className="check-grid check-grid--wide">
+          {trenchingSteps.map((step, index) => <Reveal key={step} delay={index * 0.05}><div className="check-card glass-card" data-testid={`trenching-step-${index + 1}`}><CheckCircle2 size={17} /><p>{step}</p></div></Reveal>)}
+        </div>
+      </section>
+
+      <section className="section capability-section page-width" data-testid="division-b-intake">
+        <Reveal className="capability-copy">
+          <SectionIntro eyebrow="Intake & pump house works" title="Where the water enters." text="The intake structure, suction line and pump house set up everything downstream of the dam." />
+          <div className="capability-list">{intakeWorks.map((work, index) => <div className="capability-step capability-step--wide" key={work}><span>0{index + 1}</span><p>{work}</p></div>)}</div>
+        </Reveal>
+        <Reveal className="capability-image clipped-frame spotlight" delay={0.12}><img src="/images/shop-pumps.jpg" alt="Pump sets fabricated at the Vestala Oceanus facility" /><div className="capability-overlay"><Factory size={20} /><span>Fabrication facility<br /><strong>Pump &amp; motor erection</strong></span></div></Reveal>
       </section>
 
       <section className="section page-width" data-testid="division-b-handover">

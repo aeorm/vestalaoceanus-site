@@ -182,3 +182,24 @@ html.lenis, html.lenis body { height:auto; }
 .profile-group li { align-items:flex-start; color:#bed0d4; display:flex; font-size:11px; gap:8px; line-height:1.6; margin-bottom:9px; }
 .profile-group li svg { color:var(--teal); flex:none; margin-top:2px; }
 @media (max-width: 700px) { .profile-step { padding:24px 20px; } .profile-step-head { gap:18px; } .profile-step-head .manifesto-number { font-size:44px; } }
+
+/* PDF slides 7-8 & 10-11 sections (Division B) */
+.check-grid { display:grid; gap:14px; grid-template-columns:repeat(3,1fr); margin-top:48px; }
+.check-grid--wide { grid-template-columns:1fr 1fr; }
+.check-grid > * { height:100%; }
+.check-card { align-items:flex-start; display:flex; gap:13px; height:100%; padding:20px; }
+.check-card svg { color:var(--gold); flex:none; margin-top:1px; }
+.check-card p { color:#c3d2d7; font-size:11px; line-height:1.7; margin:0; }
+.component-grid { display:grid; gap:12px; grid-template-columns:repeat(4,1fr); margin-top:48px; }
+.component-grid > * { height:100%; }
+.component-card { background:rgba(15,42,59,.56); border:1px solid var(--line); height:100%; padding:19px 18px; transition:border-color .2s; }
+.component-card:hover { border-color:rgba(216,175,90,.5); }
+.component-card strong { display:block; font-size:12px; margin-bottom:6px; }
+.component-card span { color:var(--muted); font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.08em; text-transform:uppercase; }
+.profile-sheet { margin-top:20px; padding:30px 32px; }
+.profile-sheet-head h3 { font-family:'Plus Jakarta Sans',sans-serif; font-size:25px; font-weight:600; letter-spacing:-.02em; margin:8px 0 0; }
+.profile-sheet .profile-step-groups { border-top:1px solid var(--line); margin-top:20px; }
+.capability-step--wide { grid-template-columns:34px 1fr; }
+.capability-step--wide p { grid-column:auto; margin:0; }
+@media (max-width: 900px) { .check-grid,.component-grid { grid-template-columns:1fr 1fr; } }
+@media (max-width: 700px) { .check-grid,.check-grid--wide,.component-grid { grid-template-columns:1fr; } .profile-sheet { padding:22px 18px; } }
