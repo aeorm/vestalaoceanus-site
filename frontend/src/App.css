@@ -162,3 +162,23 @@ html.lenis, html.lenis body { height:auto; }
 .stage-card p { color:var(--muted); font-size:11px; line-height:1.7; }
 @media (max-width: 900px) { .division-cards { grid-template-columns:1fr; } .arrange-grid { grid-template-columns:repeat(3,1fr); } .arrange-arrow { display:none; } .material-grid,.stage-grid { grid-template-columns:1fr 1fr; } .subpage-hero { padding:130px 0 56px; } }
 @media (max-width: 700px) { .arrange-grid,.material-grid,.stage-grid { grid-template-columns:1fr 1fr; } .stage-grid { grid-template-columns:1fr; } .division-card { padding:28px 22px; } .division-card h3 { font-size:24px; } }
+
+/* glassmorphism + equal-height cards */
+.glass-card, .arrange-card { background:linear-gradient(150deg, rgba(20,50,70,.42), rgba(10,28,42,.28)); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(197,217,223,.2); box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 14px 34px rgba(0,0,0,.18); }
+.arrange-grid > * { height:100%; }
+.arrange-card { display:flex; flex-direction:column; height:100%; justify-content:center; }
+.arrange-card:hover { background:linear-gradient(150deg, rgba(24,58,80,.5), rgba(12,32,48,.34)); border-color:rgba(216,175,90,.45); }
+
+/* detailed profile steps (Division B) */
+.profile-steps { display:flex; flex-direction:column; gap:18px; margin-top:52px; }
+.profile-step { padding:34px 36px; }
+.profile-step-head { align-items:flex-start; border-bottom:1px solid var(--line); display:flex; gap:30px; padding-bottom:22px; }
+.profile-step-head .manifesto-number { font-size:60px; }
+.profile-step-head h3 { font-family:'Plus Jakarta Sans',sans-serif; font-size:27px; font-weight:600; letter-spacing:-.02em; margin:7px 0 6px; }
+.profile-step-head p { color:var(--muted); font-size:12px; }
+.profile-step-groups { display:grid; gap:22px; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); padding-top:24px; }
+.profile-group > span { color:var(--gold); display:block; font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.12em; margin-bottom:11px; text-transform:uppercase; }
+.profile-group ul { list-style:none; margin:0; padding:0; }
+.profile-group li { align-items:flex-start; color:#bed0d4; display:flex; font-size:11px; gap:8px; line-height:1.6; margin-bottom:9px; }
+.profile-group li svg { color:var(--teal); flex:none; margin-top:2px; }
+@media (max-width: 700px) { .profile-step { padding:24px 20px; } .profile-step-head { gap:18px; } .profile-step-head .manifesto-number { font-size:44px; } }

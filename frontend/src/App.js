@@ -445,10 +445,24 @@ function Site() {
 const arrangement = ["Dam intake", "Suction pipeline", "Pump house", "Rising main", "Delivery chamber", "Distribution network"];
 
 const profileSteps = [
-  { number: "01", title: "Survey", text: "Total station, DGPS or RTK — the centreline is established with chainage, ground levels and every road, river and culvert crossing recorded." },
-  { number: "02", title: "Alignment", text: "The shortest practical route, balancing right of way, soil and ground conditions, construction access and stable slopes." },
-  { number: "03", title: "Hydraulics", text: "Discharge, diameter, velocity, friction and minor losses (Hazen-Williams / Darcy-Weisbach), static head, total dynamic head and transient pressure." },
-  { number: "04", title: "Drawing", text: "The longitudinal profile — ground level, pipe centreline, top and invert levels, HGL and energy grade line — issued for construction." },
+  { number: "01", title: "Survey", intro: "Topographical survey of the entire route before anything is designed.", groups: [
+    { label: "Tools", points: ["Total station, DGPS or RTK GPS"] },
+    { label: "Activities", points: ["Establish the pipeline centreline", "Record chainage and ground elevation at every point", "Mark road crossings, river crossings, culverts and obstacles"] },
+  ]},
+  { number: "02", title: "Alignment", intro: "Fixing the final pipeline alignment on the surveyed ground.", groups: [
+    { label: "Considerations", points: ["Minimum pipeline length", "Land availability and right of way", "Soil and ground conditions", "Access for construction and maintenance", "Avoid unstable slopes and sensitive structures"] },
+  ]},
+  { number: "03", title: "Hydraulic design", intro: "Sizing the line and the pumps for the design discharge.", groups: [
+    { label: "Discharge & size", points: ["Design discharge Q in m³/s or MLD", "Internal diameter chosen so velocity V = Q/A stays practical"] },
+    { label: "Losses", points: ["Friction loss along the length — Hazen-Williams or Darcy-Weisbach", "Minor losses at bends, valves and fittings"] },
+    { label: "Pump head", points: ["Total Dynamic Head = static head + friction losses + minor losses", "Calculated from the dam water level to the delivery point"] },
+    { label: "Pressure", points: ["Maximum operating and transient (surge) pressures set the pipe class and surge protection"] },
+  ]},
+  { number: "04", title: "The longitudinal profile", intro: "The construction-ready profile drawing issued for execution.", groups: [
+    { label: "Key elements", points: ["HGL (Hydraulic Grade Line)", "Air valve at high points", "Pipe centreline", "Ground level", "Scour valve at low points"] },
+    { label: "Axes", points: ["Horizontal axis: chainage (m)", "Vertical axis: elevation (m)"] },
+    { label: "Requirement", points: ["The HGL is kept above the pipe along the whole length"] },
+  ]},
 ];
 
 const pipeMaterials = [
@@ -524,10 +538,31 @@ function DivisionB({ onConsult }) {
         </div>
       </section>
 
-      <section className="section manifesto-section page-width" data-testid="division-b-profile">
-        <Reveal><SectionIntro eyebrow="Design process" title="Four steps to the profile." /></Reveal>
-        <div className="manifesto-list">
-          {profileSteps.map((step, index) => <Reveal key={step.number} delay={index * 0.08}><div className="manifesto-chapter" data-testid={`profile-step-${index + 1}`}><span className="manifesto-number">{step.number}</span><h3>{step.title}</h3><p>{step.text}</p></div></Reveal>)}
+      <section className="section page-width" data-testid="division-b-profile">
+        <Reveal><SectionIntro eyebrow="Design process" title="Four steps to the profile." text="Every longitudinal profile is built the same disciplined way — survey, align, calculate, draw." /></Reveal>
+        <div className="profile-steps">
+          {profileSteps.map((step, index) => (
+            <Reveal key={step.number} delay={0.05}>
+              <article className="profile-step glass-card" data-testid={`profile-step-${index + 1}`}>
+                <div className="profile-step-head">
+                  <span className="manifesto-number">{step.number}</span>
+                  <div>
+                    <span className="mono-label">STEP {step.number}</span>
+                    <h3>{step.title}</h3>
+                    <p>{step.intro}</p>
+                  </div>
+                </div>
+                <div className="profile-step-groups">
+                  {step.groups.map((group) => (
+                    <div className="profile-group" key={group.label}>
+                      <span>{group.label}</span>
+                      <ul>{group.points.map((point) => <li key={point}><Check size={13} />{point}</li>)}</ul>
+                    </div>
+                  ))}
+                </div>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </section>
 
