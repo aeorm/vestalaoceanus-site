@@ -4,6 +4,7 @@ import Lenis from "lenis";
 import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import {
   Activity,
+  Anchor,
   ArrowRight,
   BarChart3,
   Check,
@@ -25,7 +26,9 @@ import {
   MessageCircle,
   MoveRight,
   Network,
+  PenTool,
   Phone,
+  Route,
   Quote,
   Scale,
   ShieldCheck,
@@ -53,13 +56,31 @@ const images = {
   fabricationHall: "/images/fabrication-hall.jpg",
 };
 
-const services = [
-  { icon: Gauge, number: "01", title: "LACT Systems", text: "Turnkey Lease Automatic Custody Transfer skids for fiscal measurement of crude and refined products.", tag: "Fiscal-grade" },
-  { icon: CircleGauge, number: "02", title: "Flow Metering", text: "Coriolis, turbine, ultrasonic and positive-displacement packages engineered to API MPMS standards.", tag: "API MPMS" },
-  { icon: Activity, number: "03", title: "Meter Proving", text: "Compact, bidirectional and small-volume provers for in-line meter verification and calibration.", tag: "±0.05%" },
-  { icon: SlidersHorizontal, number: "04", title: "Automatic Sampling", text: "Isokinetic samplers and BS&W analyzers integrated with the custody transfer measurement train.", tag: "Integrated" },
-  { icon: Cpu, number: "05", title: "Industrial Automation", text: "PLC, SCADA, flow computer and HMI solutions integrated with plant DCS and asset management.", tag: "Connected" },
-  { icon: ShieldCheck, number: "06", title: "Maintenance & AMC", text: "Annual maintenance contracts, calibration support and lifecycle services for installed assets.", tag: "24 / 7 support" },
+const divisions = [
+  {
+    letter: "A",
+    title: "Custody transfer & automation",
+    text: "Fiscal measurement and control packages for oil & gas transfer points.",
+    items: [
+      { icon: Gauge, number: "01", title: "LACT Systems", text: "Turnkey Lease Automatic Custody Transfer skids for fiscal measurement of crude and refined products.", tag: "Fiscal-grade" },
+      { icon: CircleGauge, number: "02", title: "Flow Metering", text: "Coriolis, turbine, ultrasonic and positive-displacement packages engineered to API MPMS standards.", tag: "API MPMS" },
+      { icon: Activity, number: "03", title: "Meter Proving & Sampling", text: "Provers for in-line meter verification with isokinetic samplers and BS&W analyzers on the measurement train.", tag: "±0.05%" },
+      { icon: Cpu, number: "04", title: "PLC, SCADA & Flow Computers", text: "Control panels, flow computers and HMI solutions integrated with plant DCS and asset management.", tag: "Connected" },
+      { icon: ShieldCheck, number: "05", title: "Maintenance & AMC", text: "Annual maintenance contracts, calibration support and lifecycle services for installed assets.", tag: "24 / 7 support" },
+    ],
+  },
+  {
+    letter: "B",
+    title: "Lift irrigation & dam pipelines",
+    text: "Hydraulic design and pipeline engineering for large-scale water infrastructure.",
+    items: [
+      { icon: Route, number: "01", title: "Longitudinal Piping Profiles", text: "Chainage-by-chainage profile engineering for rising mains and gravity pipelines.", tag: "Route engineering" },
+      { icon: Droplets, number: "02", title: "Hydraulic Design & Pump Head", text: "Flow, friction and head calculations that size pumps and pipe classes correctly.", tag: "Sized right" },
+      { icon: Anchor, number: "03", title: "Valves, Thrust & Anchor Blocks", text: "Valve selection with thrust restraint and anchor block design for surge-safe operation.", tag: "Surge safe" },
+      { icon: PenTool, number: "04", title: "AutoCAD Profile Drawings", text: "Construction-ready longitudinal sections and detail drawings issued for execution.", tag: "IFC drawings" },
+      { icon: Network, number: "05", title: "MS, DI, HDPE & RCC Pipelines", text: "Material-specific design across mild steel, ductile iron, HDPE and RCC pipeline systems.", tag: "All materials" },
+    ],
+  },
 ];
 
 const automationModules = {
@@ -301,7 +322,28 @@ function App() {
           </div>
         </section>
 
-        <section id="solutions" className="section solutions-section section--soft" data-testid="solutions-section"><div className="page-width"><Reveal><SectionIntro align="center" eyebrow="Solutions portfolio" title="Complete measurement, engineered end-to-end." text="From specification and fabrication to commissioning and lifecycle support — built on international standards." /></Reveal><div className="service-grid">{services.map((service, index) => { const Icon = service.icon; return <motion.article initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} whileHover={{ y: -6, transition: { duration: 0.2 } }} transition={{ duration: 0.55, delay: index * 0.06, ease: easeOut }} className="service-card" data-testid={`service-card-${index + 1}`} key={service.title}><div className="service-top"><span className="service-number">{service.number}</span><span className="service-icon"><Icon size={21} /></span></div><h3>{service.title}</h3><p>{service.text}</p><div className="service-bottom"><span>{service.tag}</span><button data-testid={`service-consultation-${index + 1}`} onClick={openConsultation} aria-label={`Request consultation for ${service.title}`}><ArrowRight size={16} /></button></div></motion.article>; })}</div></div></section>
+        <section id="solutions" className="section solutions-section section--soft" data-testid="solutions-section">
+          <div className="page-width">
+            <Reveal><SectionIntro align="center" eyebrow="Solutions portfolio" title="Two divisions. One engineering standard." text="From fiscal custody transfer to water infrastructure — specified, fabricated and commissioned end-to-end." /></Reveal>
+            {divisions.map((division) => (
+              <div className="division" data-testid={`division-${division.letter.toLowerCase()}`} key={division.letter}>
+                <Reveal>
+                  <div className="division-head">
+                    <span className="division-letter">{division.letter}</span>
+                    <div>
+                      <span className="mono-label">DIVISION {division.letter}</span>
+                      <h3>{division.title}</h3>
+                      <p>{division.text}</p>
+                    </div>
+                  </div>
+                </Reveal>
+                <div className="service-grid">
+                  {division.items.map((service, index) => { const Icon = service.icon; return <motion.article initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} whileHover={{ y: -6, transition: { duration: 0.2 } }} transition={{ duration: 0.55, delay: index * 0.06, ease: easeOut }} className="service-card" data-testid={`service-card-${division.letter.toLowerCase()}-${index + 1}`} key={service.title}><div className="service-top"><span className="service-number">{service.number}</span><span className="service-icon"><Icon size={21} /></span></div><h3>{service.title}</h3><p>{service.text}</p><div className="service-bottom"><span>{service.tag}</span><button data-testid={`service-consultation-${division.letter.toLowerCase()}-${index + 1}`} onClick={openConsultation} aria-label={`Request consultation for ${service.title}`}><ArrowRight size={16} /></button></div></motion.article>; })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
 
         <section id="how-lact-works" className="section lact-flow-section section--soft" data-testid="lact-flow-section">
           <div className="page-width">

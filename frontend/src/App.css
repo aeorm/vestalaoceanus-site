@@ -107,3 +107,12 @@ html.lenis, html.lenis body { height:auto; }
 
 /* footer address labels */
 .footer-col > a b { color:#758f9b; display:block; font-family:'DM Mono',monospace; font-size:8px; font-weight:400; letter-spacing:.12em; margin-bottom:3px; text-transform:uppercase; }
+
+/* solutions divisions */
+.division + .division { margin-top:68px; }
+.solutions-section .section-intro { margin-bottom:64px; }
+.division-head { align-items:flex-start; border-bottom:1px solid var(--line); display:flex; gap:26px; margin-bottom:36px; padding-bottom:26px; }
+.division-letter { color:transparent; flex:none; font-family:'Plus Jakarta Sans',sans-serif; font-size:66px; font-weight:800; line-height:.9; -webkit-text-stroke:1px rgba(216,175,90,.55); }
+.division-head h3 { font-family:'Plus Jakarta Sans',sans-serif; font-size:30px; font-weight:600; letter-spacing:-.03em; margin:9px 0 7px; }
+.division-head p { color:var(--muted); font-size:12px; }
+@media (max-width: 700px) { .division-head { gap:18px; } .division-letter { font-size:48px; } .division-head h3 { font-size:24px; } .division + .division { margin-top:52px; } }
