@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTrans
 import {
   Activity,
   Anchor,
+  ArrowLeft,
   ArrowRight,
   BarChart3,
   Check,
@@ -28,7 +29,7 @@ import {
   Network,
   PenTool,
   Phone,
-  Route,
+  Route as RouteIcon,
   Quote,
   Scale,
   ShieldCheck,
@@ -41,6 +42,7 @@ import {
   Zap,
 } from "lucide-react";
 import { Toaster, toast } from "sonner";
+import { HashRouter, Link, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 
 const images = {
   hero: "/images/skid-outdoor.jpg",
@@ -59,6 +61,7 @@ const images = {
 const divisions = [
   {
     letter: "A",
+    path: "/division-a",
     title: "Custody transfer & automation",
     text: "Fiscal measurement and control packages for oil & gas transfer points.",
     items: [
@@ -71,10 +74,11 @@ const divisions = [
   },
   {
     letter: "B",
+    path: "/division-b",
     title: "Lift irrigation & dam pipelines",
     text: "Hydraulic design and pipeline engineering for large-scale water infrastructure.",
     items: [
-      { icon: Route, number: "01", title: "Longitudinal Piping Profiles", text: "Chainage-by-chainage profile engineering for rising mains and gravity pipelines.", tag: "Route engineering" },
+      { icon: RouteIcon, number: "01", title: "Longitudinal Piping Profiles", text: "Chainage-by-chainage profile engineering for rising mains and gravity pipelines.", tag: "Route engineering" },
       { icon: Droplets, number: "02", title: "Hydraulic Design & Pump Head", text: "Flow, friction and head calculations that size pumps and pipe classes correctly.", tag: "Sized right" },
       { icon: Anchor, number: "03", title: "Valves, Thrust & Anchor Blocks", text: "Valve selection with thrust restraint and anchor block design for surge-safe operation.", tag: "Surge safe" },
       { icon: PenTool, number: "04", title: "AutoCAD Profile Drawings", text: "Construction-ready longitudinal sections and detail drawings issued for execution.", tag: "IFC drawings" },
@@ -156,7 +160,9 @@ const lactSteps = [
 
 const lactDiagramStops = [5, 13.5, 26, 37.5, 48.5, 63, 77, 92];
 
-function App() {
+function Site() {
+  const navigate = useNavigate();
+  const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const lenisRef = useRef(null);
   const tiltX = useMotionValue(0);
@@ -186,12 +192,18 @@ function App() {
     const anchor = event.target.closest('a[href^="#"]');
     if (!anchor) return;
     const hash = anchor.getAttribute("href");
-    if (hash.length > 1 && document.querySelector(hash)) {
-      event.preventDefault();
-      setMenuOpen(false);
-      lenisRef.current?.scrollTo(hash, { offset: -70, duration: 1.4 });
-    }
+    if (hash.startsWith("#/") || hash.length <= 1) return;
+    event.preventDefault();
+    setMenuOpen(false);
+    const target = hash === "#top" ? 0 : hash;
+    const go = () => lenisRef.current?.scrollTo(target, { offset: -70, duration: 1.4 });
+    if (document.querySelector(hash)) go();
+    else { navigate("/"); setTimeout(go, 400); }
   };
+
+  useEffect(() => {
+    lenisRef.current?.scrollTo(0, { immediate: true });
+  }, [location.pathname]);
 
   const handleTilt = (event) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -270,6 +282,8 @@ function App() {
         <button data-testid="mobile-menu-button" className="menu-button" onClick={() => setMenuOpen((open) => !open)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
       </header>
 
+      <Routes>
+        <Route path="/" element={
       <main id="top">
         <section className="hero" data-testid="hero-section">
           <motion.div className="hero-image" style={{ backgroundImage: `url(${images.hero})`, y: heroImgY, scale: heroImgScale }} />
@@ -325,23 +339,20 @@ function App() {
         <section id="solutions" className="section solutions-section section--soft" data-testid="solutions-section">
           <div className="page-width">
             <Reveal><SectionIntro align="center" eyebrow="Solutions portfolio" title="Two divisions. One engineering standard." text="From fiscal custody transfer to water infrastructure — specified, fabricated and commissioned end-to-end." /></Reveal>
-            {divisions.map((division) => (
-              <div className="division" data-testid={`division-${division.letter.toLowerCase()}`} key={division.letter}>
-                <Reveal>
-                  <div className="division-head">
+            <div className="division-cards">
+              {divisions.map((division, index) => (
+                <Reveal key={division.letter} delay={index * 0.12}>
+                  <Link to={division.path} className="division-card" data-testid={`division-card-${division.letter.toLowerCase()}`}>
                     <span className="division-letter">{division.letter}</span>
-                    <div>
-                      <span className="mono-label">DIVISION {division.letter}</span>
-                      <h3>{division.title}</h3>
-                      <p>{division.text}</p>
-                    </div>
-                  </div>
+                    <span className="mono-label">DIVISION {division.letter}</span>
+                    <h3>{division.title}</h3>
+                    <p>{division.text}</p>
+                    <ul>{division.items.map((item) => <li key={item.title}>{item.title}</li>)}</ul>
+                    <span className="division-card-cta">Explore division <ArrowRight size={15} /></span>
+                  </Link>
                 </Reveal>
-                <div className="service-grid">
-                  {division.items.map((service, index) => { const Icon = service.icon; return <motion.article initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} whileHover={{ y: -6, transition: { duration: 0.2 } }} transition={{ duration: 0.55, delay: index * 0.06, ease: easeOut }} className="service-card" data-testid={`service-card-${division.letter.toLowerCase()}-${index + 1}`} key={service.title}><div className="service-top"><span className="service-number">{service.number}</span><span className="service-icon"><Icon size={21} /></span></div><h3>{service.title}</h3><p>{service.text}</p><div className="service-bottom"><span>{service.tag}</span><button data-testid={`service-consultation-${division.letter.toLowerCase()}-${index + 1}`} onClick={openConsultation} aria-label={`Request consultation for ${service.title}`}><ArrowRight size={16} /></button></div></motion.article>; })}
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </section>
 
@@ -394,6 +405,10 @@ function App() {
 
         <section id="contact" className="section contact-section" data-testid="contact-section"><div className="page-width contact-layout"><Reveal className="contact-copy"><SectionIntro eyebrow="Start a conversation" title="Speak with our engineering team." text="Share your project scope. A specification engineer will respond within one business day." /><div className="contact-details"><a data-testid="contact-corporate-link" href="https://maps.google.com/?q=4502+Falls+Street,Houston,Texas"><MapPin size={18} /><span><b>Corporate office</b>4502 Falls Street, Houston, Texas<br />Ph: +1 346-479-1702</span></a><a data-testid="contact-address-link" href="https://maps.google.com/?q=Tatabad,Coimbatore,Tamil+Nadu,India"><MapPin size={18} /><span><b>Facility in Asia</b>No-65, Sabool Business Solutions, 6th Street, Tatabad, Coimbatore, Tamil Nadu, India - 641012<br />Ph: +91 79940 90018</span></a><a data-testid="contact-phone-link" href="tel:+13464791702"><Phone size={18} /><span><b>Phone</b>+1 346 479 1702</span></a><a data-testid="contact-email-link" href="mailto:info@vestalaoceanus.com"><Mail size={18} /><span><b>Email</b>info@vestalaoceanus.com</span></a></div><a data-testid="whatsapp-link" className="whatsapp-link" href="https://wa.me/917994090018" target="_blank" rel="noreferrer"><MessageCircle size={18} /> Chat on WhatsApp <ArrowRight size={15} /></a></Reveal><form className="contact-form" onSubmit={handleContact}><div className="form-heading"><span className="mono-label">ENQUIRY / 001</span><h3>Tell us about your project</h3><p>Required fields are marked with an asterisk.</p></div><div className="form-grid"><label>Full name *<input data-testid="contact-name-input" required value={contact.name} onChange={(event) => setContact({ ...contact, name: event.target.value })} placeholder="Your name" /></label><label>Company<input data-testid="contact-company-input" value={contact.company} onChange={(event) => setContact({ ...contact, company: event.target.value })} placeholder="Company name" /></label><label>Email *<input data-testid="contact-email-input" required type="email" value={contact.email} onChange={(event) => setContact({ ...contact, email: event.target.value })} placeholder="you@company.com" /></label><label>Phone<input data-testid="contact-phone-input" value={contact.phone} onChange={(event) => setContact({ ...contact, phone: event.target.value })} placeholder="+91" /></label></div><label className="full-field">Industry<select data-testid="contact-industry-select" value={contact.industry} onChange={(event) => setContact({ ...contact, industry: event.target.value })}>{["Oil & Gas", "Refinery", "Pipeline", "Petrochemical", "Terminal", "Other"].map((industry) => <option key={industry}>{industry}</option>)}</select></label><label className="full-field">Project scope *<textarea data-testid="contact-message-input" required value={contact.message} onChange={(event) => setContact({ ...contact, message: event.target.value })} placeholder="Tell us what you need engineered..." rows="4" /></label><button data-testid="contact-submit-button" className="button button--gold" type="submit">{submitted ? "Enquiry prepared" : "Submit request"} <SendIcon /></button><p className="form-note">By submitting, you agree to be contacted by our engineering team regarding your enquiry.</p></form></div></section>
       </main>
+        } />
+        <Route path="/division-a" element={<DivisionA onConsult={openConsultation} />} />
+        <Route path="/division-b" element={<DivisionB onConsult={openConsultation} />} />
+      </Routes>
 
       <footer className="site-footer">
         <div className="page-width footer-grid">
@@ -427,6 +442,136 @@ function App() {
   );
 }
 
+const arrangement = ["Dam intake", "Suction pipeline", "Pump house", "Rising main", "Delivery chamber", "Distribution network"];
+
+const profileSteps = [
+  { number: "01", title: "Survey", text: "Total station, DGPS or RTK — the centreline is established with chainage, ground levels and every road, river and culvert crossing recorded." },
+  { number: "02", title: "Alignment", text: "The shortest practical route, balancing right of way, soil and ground conditions, construction access and stable slopes." },
+  { number: "03", title: "Hydraulics", text: "Discharge, diameter, velocity, friction and minor losses (Hazen-Williams / Darcy-Weisbach), static head, total dynamic head and transient pressure." },
+  { number: "04", title: "Drawing", text: "The longitudinal profile — ground level, pipe centreline, top and invert levels, HGL and energy grade line — issued for construction." },
+];
+
+const pipeMaterials = [
+  { title: "MS — Mild Steel", text: "Suits high pressure and large diameters; supplied with coating and corrosion protection.", tag: "High pressure" },
+  { title: "DI — Ductile Iron", text: "Robust buried mains with jointed lengths and good corrosion resistance.", tag: "Buried mains" },
+  { title: "HDPE", text: "Light and flexible with fused joints — suits moderate pressures and difficult terrain.", tag: "Flexible" },
+  { title: "RCC", text: "Reinforced concrete for large diameters at lower pressures.", tag: "Large diameter" },
+];
+
+const constructionSteps = [
+  ["Setting out", "Mark the centreline and chainage from the profile drawing."],
+  ["Excavation", "Trench to profile levels with a prepared, firm bed."],
+  ["Laying", "Lower pipes with approved slings and align to invert levels."],
+  ["Jointing", "Weld, flange, socket or fuse as the pipe material needs."],
+  ["Blocks & valves", "Thrust and anchor blocks, air valves at high points, scour valves at low points."],
+  ["Test & backfill", "Hydro test, then backfill and reinstate."],
+];
+
+const handoverStages = [
+  { title: "Hydrostatic test", text: "Section-wise pressure test at the specification multiple of working pressure." },
+  { title: "Flushing", text: "Line flushed clean; air valves checked to vent properly while filling." },
+  { title: "Commissioning", text: "Pumps started in stages, pressures watched against the HGL for leaks and surge." },
+  { title: "Handover", text: "As-built profile, test records and valve schedule handed over with O&M details." },
+];
+
+function DivisionA({ onConsult }) {
+  const division = divisions[0];
+  return (
+    <main id="top" className="subpage" data-testid="division-a-page">
+      <section className="subpage-hero">
+        <div className="page-width">
+          <Link to="/" className="back-link" data-testid="division-a-back-link"><ArrowLeft size={15} /> Back to overview</Link>
+          <motion.span initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: easeOut }} className="eyebrow"><Gauge size={13} /> Division A</motion.span>
+          <motion.h1 initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.1, ease: easeOut }}>Custody transfer <span>& automation.</span></motion.h1>
+          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.22, ease: easeOut }}>Fiscal-grade measurement and control packages for oil & gas transfer points — engineered to API MPMS, fabricated in-house and commissioned by the same accountable team.</motion.p>
+          <motion.div className="subpage-badges" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.34 }}>{["API MPMS", "ISO 9001", "ASME", "±0.05% accuracy"].map((badge) => <span key={badge}>{badge}</span>)}</motion.div>
+        </div>
+      </section>
+      <section className="section page-width">
+        <Reveal><SectionIntro eyebrow="What we deliver" title="Five packages. One accountable team." text="Every system is designed, fabricated, tested and commissioned under one roof — from the metering train to the control philosophy." /></Reveal>
+        <div className="service-grid">
+          {division.items.map((service, index) => { const Icon = service.icon; return <motion.article initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} whileHover={{ y: -6, transition: { duration: 0.2 } }} transition={{ duration: 0.55, delay: index * 0.06, ease: easeOut }} className="service-card" data-testid={`division-a-card-${index + 1}`} key={service.title}><div className="service-top"><span className="service-number">{service.number}</span><span className="service-icon"><Icon size={21} /></span></div><h3>{service.title}</h3><p>{service.text}</p><div className="service-bottom"><span>{service.tag}</span><button data-testid={`division-a-consultation-${index + 1}`} onClick={onConsult} aria-label={`Request consultation for ${service.title}`}><ArrowRight size={16} /></button></div></motion.article>; })}
+        </div>
+      </section>
+      <section className="subpage-cta" data-testid="division-a-cta">
+        <div className="page-width">
+          <span className="eyebrow eyebrow--dark">Start here</span>
+          <h2>Scope your custody transfer package.</h2>
+          <button data-testid="division-a-cta-button" className="button button--navy" onClick={onConsult}>Request a consultation <ArrowRight size={16} /></button>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+function DivisionB({ onConsult }) {
+  return (
+    <main id="top" className="subpage" data-testid="division-b-page">
+      <section className="subpage-hero">
+        <div className="page-width">
+          <Link to="/" className="back-link" data-testid="division-b-back-link"><ArrowLeft size={15} /> Back to overview</Link>
+          <motion.span initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: easeOut }} className="eyebrow"><Waves size={13} /> Division B</motion.span>
+          <motion.h1 initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.1, ease: easeOut }}>Lift irrigation <span>& dam pipelines.</span></motion.h1>
+          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.22, ease: easeOut }}>Hydraulic design and pipeline engineering for large-scale water infrastructure — from the dam intake to the distribution network, issued as construction-ready AutoCAD profile drawings.</motion.p>
+          <motion.div className="subpage-badges" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.34 }}>{["MS", "DI", "HDPE", "RCC", "AutoCAD profiles"].map((badge) => <span key={badge}>{badge}</span>)}</motion.div>
+        </div>
+      </section>
+
+      <section className="section page-width" data-testid="division-b-arrangement">
+        <Reveal><SectionIntro eyebrow="System arrangement" title="From dam to distribution." text="Six linked components carry water from the reservoir to the field — protected by air valves at high points, scour valves at low points, and anchor and thrust blocks throughout." /></Reveal>
+        <div className="arrange-grid">
+          {arrangement.map((part, index) => <Reveal key={part} delay={index * 0.06}><div className="arrange-card" data-testid={`arrange-card-${index + 1}`}><span>0{index + 1}</span><strong>{part}</strong>{index < arrangement.length - 1 && <MoveRight className="arrange-arrow" size={15} />}</div></Reveal>)}
+        </div>
+      </section>
+
+      <section className="section manifesto-section page-width" data-testid="division-b-profile">
+        <Reveal><SectionIntro eyebrow="Design process" title="Four steps to the profile." /></Reveal>
+        <div className="manifesto-list">
+          {profileSteps.map((step, index) => <Reveal key={step.number} delay={index * 0.08}><div className="manifesto-chapter" data-testid={`profile-step-${index + 1}`}><span className="manifesto-number">{step.number}</span><h3>{step.title}</h3><p>{step.text}</p></div></Reveal>)}
+        </div>
+      </section>
+
+      <section className="section page-width" data-testid="division-b-materials">
+        <Reveal><SectionIntro eyebrow="Pipe materials" title="The right material for every reach." text="Combinations such as MS with DI are used where pressure varies along the route — the final choice follows design pressure, terrain and cost." /></Reveal>
+        <div className="service-grid material-grid">
+          {pipeMaterials.map((material, index) => <motion.article initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} whileHover={{ y: -6, transition: { duration: 0.2 } }} transition={{ duration: 0.55, delay: index * 0.06, ease: easeOut }} className="service-card" data-testid={`material-card-${index + 1}`} key={material.title}><div className="service-top"><span className="service-number">0{index + 1}</span><span className="service-icon"><Waves size={20} /></span></div><h3>{material.title}</h3><p>{material.text}</p><div className="service-bottom"><span>{material.tag}</span></div></motion.article>)}
+        </div>
+      </section>
+
+      <section className="section capability-section page-width" data-testid="division-b-construction">
+        <Reveal className="capability-copy">
+          <SectionIntro eyebrow="Construction methodology" title="Six steps, in sequence." text="Every reach follows the same controlled sequence — from setting out to hydro test and reinstatement." />
+          <div className="capability-list">{constructionSteps.map(([step, detail], index) => <div className="capability-step" key={step}><span>0{index + 1}</span><strong>{step}</strong><p>{detail}</p></div>)}</div>
+        </Reveal>
+        <Reveal className="capability-image clipped-frame spotlight" delay={0.12}><img src="/images/fabrication-hall.jpg" alt="Intake and pump house works at the Vestala Oceanus fabrication facility" /><div className="capability-overlay"><Factory size={20} /><span>Intake & pump house works<br /><strong>Pre-fabricated, tested spools</strong></span></div></Reveal>
+      </section>
+
+      <section className="section page-width" data-testid="division-b-handover">
+        <Reveal><SectionIntro eyebrow="Testing & handover" title="Proven before it is buried." /></Reveal>
+        <div className="stage-grid">
+          {handoverStages.map((stage, index) => <Reveal key={stage.title} delay={index * 0.07}><div className="stage-card" data-testid={`stage-card-${index + 1}`}><span>STAGE 0{index + 1}</span><h3>{stage.title}</h3><p>{stage.text}</p></div></Reveal>)}
+        </div>
+      </section>
+
+      <section className="subpage-cta" data-testid="division-b-cta">
+        <div className="page-width">
+          <span className="eyebrow eyebrow--dark">Start here</span>
+          <h2>Scope your pipeline project.</h2>
+          <button data-testid="division-b-cta-button" className="button button--navy" onClick={onConsult}>Request a consultation <ArrowRight size={16} /></button>
+        </div>
+      </section>
+    </main>
+  );
+}
+
 function SendIcon() { return <Zap size={16} />; }
+
+function App() {
+  return (
+    <HashRouter>
+      <Site />
+    </HashRouter>
+  );
+}
 
 export default App;
