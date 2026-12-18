@@ -29,14 +29,9 @@ jobs:
         working-directory: frontend
         env:
           CI: "false"
-          PUBLIC_URL: /vestalaoceanus-site/
+          PUBLIC_URL: /
           GENERATE_SOURCEMAP: "false"
         run: yarn build
-      - name: Point image paths at the Pages subpath
-        working-directory: frontend/build
-        run: |
-          grep -rl '"/images/' static | xargs -r sed -i 's|"/images/|"/vestalaoceanus-site/images/|g'
-          grep -rl 'url(/images/' static | xargs -r sed -i 's|url(/images/|url(/vestalaoceanus-site/images/|g'
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
